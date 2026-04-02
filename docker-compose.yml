@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: ./backend
+    container_name: emil-backend
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  widget:
+    build: ./backend/widget
+    container_name: emil-widget
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
